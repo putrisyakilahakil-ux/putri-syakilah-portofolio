@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Putri Syakilah</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Fredoka for Cute Y2K Vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-pink: #FF6B81;
+            --soft-pink: #FFD2DA;
+            --light-pink: #FFF0F3;
+            --dark-pink: #D6304A;
+            --accent-green: #81C784;
+            --bg-grass: #4CA649;
+            --text-dark: #2A2A2A;
+            --text-muted: #666666;
+            --retro-border: #333333;
+        }
+
+        /* PERBAIKAN NAVBAR: Smooth Scroll dan Jarak Offset Navbar Fixed */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 85px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: #FAFAF8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(255, 107, 129, 0.12);
+            border-bottom: 2px solid var(--soft-pink);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--dark-pink) !important;
+            font-size: 1.4rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 600;
+            padding: 8px 16px !important;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: var(--primary-pink);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #3d7936 0%, #68b35e 100%);
+            background-image: radial-gradient(#83d179 15%, transparent 16%), radial-gradient(#42833a 15%, transparent 16%);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            padding: 70px 20px;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            color: white;
+            position: relative;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.15);
+        }
+
+        .hero-title-box {
+            display: inline-block;
+            position: relative;
+        }
+
+        .hero-badge-porto {
+            background-color: var(--light-pink);
+            color: var(--dark-pink);
+            font-size: 1.5rem;
+            font-family: 'Fredoka', cursive;
+            padding: 4px 24px;
+            border-radius: 15px;
+            transform: rotate(-3deg);
+            display: inline-block;
+            box-shadow: 3px 3px 0px rgba(0,0,0,0.2);
+            margin-bottom: -15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-main-title {
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 800;
+            color: #FFF;
+            text-shadow: 4px 4px 0px #204c1a, 6px 6px 15px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            margin: 0;
+            line-height: 1;
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            margin-top: 10px;
+        }
+
+        .phone-mockup {
+            background: #E8E8E8;
+            border: 10px solid #C4C4C4;
+            border-radius: 40px;
+            padding: 15px 15px 30px 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15), inset 0 2px 5px rgba(255,255,255,0.8);
+            max-width: 310px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .phone-speaker {
+            width: 50px;
+            height: 6px;
+            background: #999;
+            border-radius: 3px;
+            margin: 0 auto 15px auto;
+        }
+
+        .phone-screen {
+            background-color: #FFF;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #DDD;
+            position: relative;
+        }
+
+        .phone-speech-bubble {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #222;
+            color: #FFF;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .phone-home-btn {
+            width: 35px;
+            height: 35px;
+            border: 2px solid #B0B0B0;
+            border-radius: 50%;
+            margin: 15px auto 0 auto;
+            background: #D8D8D8;
+        }
+
+        .skill-badge-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .skill-badge-img:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-canva { background: linear-gradient(135deg, #00C4CC, #7D2AE8); }
+        .badge-ai { background: #FF9A00; color: #260000; font-family: sans-serif; font-weight: 900; }
+        .badge-capcut { background: #000000; color: white; }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #333;
+            text-decoration: none;
+            padding: 6px 12px;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #EAEAEA;
+            transition: all 0.2s ease;
+        }
+
+        .contact-item:hover {
+            background: var(--light-pink);
+            color: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+
+        .clipboard-container {
+            background: #8FA89B;
+            background-image: radial-gradient(#A2B8AC 20%, transparent 20%);
+            background-size: 20px 20px;
+            padding: 40px 20px;
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .clipboard-clip {
+            width: 140px;
+            height: 35px;
+            background: linear-gradient(to bottom, #D0D0D0, #999999);
+            border-radius: 10px 10px 0 0;
+            margin: -55px auto 10px auto;
+            border: 2px solid #777;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .clipboard-clip::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 12px;
+            background: #555;
+            border-radius: 6px;
+        }
+
+        .clipboard-paper {
+            background: #FFC0CB;
+            background: linear-gradient(135deg, #FFB6C1 0%, #FFC0CB 100%);
+            border-radius: 25px;
+            padding: 35px 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 3px solid #FFA6B5;
+        }
+
+        .section-pill {
+            background-color: white;
+            color: #333;
+            border: 2px solid #333;
+            border-radius: 25px;
+            padding: 5px 20px;
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            box-shadow: 2px 2px 0px #333;
+        }
+
+        .exp-item {
+            position: relative;
+            padding-left: 15px;
+            border-left: 2px solid rgba(0,0,0,0.2);
+            margin-bottom: 18px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0;
+            color: #111;
+        }
+
+        .exp-date {
+            font-size: 0.8rem;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .exp-role {
+            font-size: 0.88rem;
+            color: #333;
+            margin: 0;
+        }
+
+        .window-frame {
+            background-color: #79A3DB;
+            background-image: linear-gradient(135deg, #6B9BD2 0%, #8FB3E2 100%);
+            border-radius: 15px;
+            border: 3px solid #2B4C7E;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            overflow: hidden;
+            padding: 4px;
+        }
+
+        .window-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 15px;
+            color: white;
+        }
+
+        .window-title-pill {
+            background: white;
+            color: #222;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.2rem;
+            padding: 2px 25px;
+            border-radius: 20px;
+            border: 2px solid #2B4C7E;
+            box-shadow: 2px 2px 0px #2B4C7E;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 6px;
+        }
+
+        .window-btn {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1px solid #111;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #222;
+            background: #E0E0E0;
+            cursor: pointer;
+        }
+
+        .window-body {
+            background: #EAEFF7;
+            border-radius: 10px;
+            padding: 25px 15px;
+            border: 2px solid #2B4C7E;
+            min-height: 400px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 2px solid #DDD;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary-pink);
+            box-shadow: 0 12px 25px rgba(255, 107, 129, 0.2);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 2px solid #EEE;
+        }
+
+        /* Toast Notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dark-pink);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 9999;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+
+    <!-- NAVBAR FIXED -->
+    <nav id="navbar" class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand font-heading" href="#home">
+                <i class="fa-solid fa-heart me-1 text-danger"></i> Putri Syakilah
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skill</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Project</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION HOME -->
+    <section id="home" class="pt-4">
+        <div class="hero-banner">
+            <div class="container">
+                <div class="hero-title-box">
+                    <div class="hero-badge-porto">Porto</div>
+                    <h1 class="hero-main-title">Folio</h1>
+                </div>
+                <div class="hero-subtitle">Putri Syakilah</div>
+                <p class="mt-2 opacity-90 fs-6">Mahasiswa S1 Ilmu Komunikasi | Content Creator & Visual Designer</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION ABOUT -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                
+                <!-- Phone Image Column -->
+                <div class="col-lg-5 text-center">
+                    <div class="phone-mockup">
+                        <div class="phone-speaker"></div>
+                        <div class="phone-screen">
+                            <div class="phone-speech-bubble">Hai, aku Syakilah!</div>
+                            <img src="assets/images/ooo.jpeg" alt="Putri Syakilah" class="img-fluid w-100" style="object-fit: cover;">
+                        </div>
+                        <div class="phone-home-btn"></div>
+                    </div>
+                </div>
+
+                <!-- Text & Information Column -->
+                <div class="col-lg-7">
+                    <div class="bg-white p-4 p-md-5 rounded-4 shadow-sm border border-pink">
+                        <span class="badge px-3 py-2 rounded-pill mb-3" style="background-color: var(--soft-pink); color: var(--dark-pink); font-size: 0.9rem;">
+                            <i class="fa-solid fa-hand-wave me-1"></i> Halo!
+                        </span>
+                        
+                        <h2 class="fw-bold mb-3" style="color: var(--dark-pink);">
+                            Perkenalkan, aku <span style="color: var(--primary-pink);">Putri Syakilah</span>
+                        </h2>
+                        
+                        <p class="lead text-dark fs-6" style="line-height: 1.8;">
+                            Pelajar <strong> SMKN 4 Pallembang</strong>. Tertarik pada bidang <strong> Software </strong>, <strong>editing</strong>
+                        </p>
+
+                        <hr class="my-4" style="border-color: #FFD2DA;">
+
+                        <!-- SECTION SKILL -->
+                        <div id="skills" class="mb-4 pt-2">
+                            <h5 class="fw-bold font-heading mb-3" style="font-size: 1.1rem;">Software Skill</h5>
+                            <div class="d-flex flex-wrap gap-3">
+                                <div class="d-flex align-items-center gap-2 bg-light px-3 py-2 rounded-3 border">
+                                    <div class="skill-badge-img badge-canva"><i class="fa-solid fa-palette"></i></div>
+                                    <span class="fw-semibold">Canva</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 bg-light px-3 py-2 rounded-3 border">
+                                    <div class="skill-badge-img badge-ai">Ai</div>
+                                    <span class="fw-semibold">Illustrator</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 bg-light px-3 py-2 rounded-3 border">
+                                    <div class="skill-badge-img badge-capcut"><i class="fa-solid fa-video"></i></div>
+                                    <span class="fw-semibold">CapCut</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Contacts -->
+                        <div>
+                            <h5 class="fw-bold font-heading mb-3" style="font-size: 1.1rem;">Kontak Quick-Link</h5>
+                            <div class="row g-2">
+                                <div class="col-sm-6">
+                                    <a href="https://linkedin.com" target="_blank" class="contact-item">
+                                        <i class="fa-brands fa-linkedin text-primary fs-5"></i>
+                                        <span>Putri Syakilah</span>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a href="https://instagram.com/s4tvrn0uzz" target="_blank" class="contact-item">
+                                        <i class="fa-brands fa-instagram text-danger fs-5"></i>
+                                        <span>@s4tvrn0uzz</span>
+                                    </a>
+                                </div>
+                                <div class="col-sm-6">
+                                    <button onclick="copyToClipboard('putrisyakilahakil@gmail.com', 'Email')" class="contact-item w-100 text-start border-0">
+                                        <i class="fa-regular fa-envelope text-warning fs-5"></i>
+                                        <span class="text-truncate">putrisyakilahakil@gmail.com</span>
+                                    </button>
+                                </div>
+                                <div class="col-sm-6">
+                                    <button onclick="copyToClipboard('083845712947', 'Nomor WA')" class="contact-item w-100 text-start border-0">
+                                        <i class="fa-brands fa-whatsapp text-success fs-5"></i>
+                                        <span>083845712947</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION EXPERIENCE -->
+    <section id="experience" class="py-5">
+        <div class="container">
+            <div class="clipboard-container">
+                <div class="clipboard-clip"></div>
+                <div class="clipboard-paper">
+                    
+                    <div class="row g-4">
+                        <!-- Pengalaman Organisasi Column -->
+                        <div class="col-lg-7">
+                            <div class="section-pill">Pengalaman Organisasi</div>
+                            
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="exp-item">
+                                        <h6 class="exp-title">Osis</h6>
+                                        <div class="exp-date"> Agustus 2025 - Agustus 2026</div>
+                                        <p class="exp-role">Anggota Koor eskul</p>
+                                    </div>
+                                    <div class="exp-item">
+                                        <h6 class="exp-title">Dance</h6>
+                                        <div class="exp-date"> July 2025 - July 2026</div>
+                                        <p class="exp-role">Ketua</p>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="exp-item">
+                                        <h6 class="exp-title">Robotic</h6>
+                                        <div class="exp-date"> Sept 2025 - Sept 2026</div>
+                                        <p class="exp-role"> Anggota </p>
+                                    </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                     
+
+    <!-- SECTION PROJECTS -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            
+            <div class="window-frame">
+                <div class="window-header">
+                    <div class="window-title-pill">Projek</div>
+                    <div class="window-controls">
+                        <span class="window-btn">&minus;</span>
+                        <span class="window-btn">&#9633;</span>
+                        <span class="window-btn">&times;</span>
+                    </div>
+                </div>
+
+                <div class="window-body">
+                    
+                    <!-- Filter Buttons -->
+                    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4">
+                        <button class="btn btn-sm btn-pink-filter active-filter btn-dark rounded-pill px-3" onclick="filterProjects('all', this)">Semua Karya</button>
+                        <button class="btn btn-sm btn-pink-filter btn-outline-dark rounded-pill px-3" onclick="filterProjects('design', this)">Desain & Poster</button>
+                        <button class="btn btn-sm btn-pink-filter btn-outline-dark rounded-pill px-3" onclick="filterProjects('media', this)">Publikasi Media</button>
+                    </div>
+
+                    <!-- Project Grid Gallery -->
+                    <div class="row g-4" id="project-grid">
+                        
+                        <div class="col-md-6 col-lg-3 proj-item design">
+                            <div class="project-card">
+                                <div class="p-3">
+                                    <h6 class="fw-bold mb-1">Website poftofolio pribadi</h6>
+                                    <p class="small text-muted mb-2">Website yang berisi profil, skill, dan hasil proyek yg saya buat.</p>
+                                    <button class="btn btn-sm btn-outline-danger w-100 rounded-pill" onclick="openPreview('Lomba Karya Tulis', 'https://placehold.co/600x800/FFF0F3/D6304A?text=Lomba+Karya+Tulis')">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 proj-item media">
+                            <div class="project-card">
+                                <div class="p-3">
+                                    <h6 class="fw-bold mb-1">website donasi</h6>
+                                    <p class="small text-muted mb-2">Website untuk mengumpulkan donasi dengan form informasi dan testimoni.</p>
+                                    <button class="btn btn-sm btn-outline-danger w-100 rounded-pill" onclick="openPreview('Lion Riset', 'https://placehold.co/600x800/E3F9E5/2A632D?text=Lion+Riset')">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 proj-item design">
+                            <div class="project-card">
+                                    <h6 class="fw-bold mb-1">Aplikasi kasir</h6>
+                                    <p class="small text-muted mb-2">Aplikasi sederhana untuk menghitung total belanja dan mencetak struk.</p>
+                                    <button class="btn btn-sm btn-outline-danger w-100 rounded-pill" onclick="openPreview('Seminar Nasional', 'https://placehold.co/600x800/E1F0FF/1A4B8C?text=Seminar+Nasional')">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 col-lg-3 proj-item design">
+                            <div class="project-card">
+                                <div class="p-3">
+                                    <h6 class="fw-bold mb-1">Sistem perpustakaan</h6>
+                                    <p class="small text-muted mb-2">sistem untuk mengelola data buku , anggota , dan peminjaman </p>
+                                    <button class="btn btn-sm btn-outline-danger w-100 rounded-pill" onclick="openPreview('Best Staff', 'https://placehold.co/600x800/FFF0F3/D6304A?text=Best+Staff')">Lihat Detail</button>
+                                </div>
+                            </div>
+                        </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION CONTACT -->
+    <section id="contact" class="py-5" style="background: linear-gradient(135deg, #FF6B81 0%, #D6304A 100%); color: white;">
+        <div class="container text-center py-4">
+            <h2 class="display-6 font-heading mb-3">Mari Bekerja Sama!</h2>
+            <p class="lead max-w-xl mx-auto opacity-90 mb-4 fs-6">
+                Tertarik menggunakan jasa editing, desain, atau kolaborasi komunikasi? Hubungi saya melalui media sosial atau WhatsApp.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="https://wa.me/6283845712947" target="_blank" class="btn btn-light btn-lg rounded-pill px-4 font-heading text-danger fw-bold shadow">
+                    <i class="fa-brands fa-whatsapp me-2"></i> Chat Via WhatsApp
+                </a>
+                <a href="mailto:putrisyakilahakil@gmail.com" class="btn btn-outline-light btn-lg rounded-pill px-4 font-heading fw-bold">
+                    <i class="fa-regular fa-envelope me-2"></i> Kirim Email
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white py-4 text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-75">&copy; 2026 Portofolio Putri Syakilah. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Preview -->
+    <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0">
+                <div class="modal-header border-0 bg-light rounded-top-4">
+                    <h5 class="modal-title font-heading fw-bold" id="modalTitle">Detail Projek</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-4">
+                    <img id="modalImage" src="" alt="Project Preview" class="img-fluid rounded-3 mb-3 shadow">
+                    <p id="modalDesc" class="text-muted small">Karya desain komunikasi visual buatan Putri Syakilah.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast-notification">
+        <i class="fa-solid fa-check-circle me-2"></i> <span id="toast-text">Teks berhasil disalin!</span>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Native JavaScript Navigation & Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Auto-close navbar pada layar mobile/HP saat link menu diklik
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const menuCollapse = document.getElementById('navbarNav');
+            
+            navLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (menuCollapse && menuCollapse.classList.contains('show')) {
+                        const bsCollapse = bootstrap.Collapse.getOrCreateInstance(menuCollapse);
+                        bsCollapse.hide();
+                    }
+                });
+            });
+
+            // Ganti status aktif pada navigasi saat diklik
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        // Copy to clipboard helper
+        function copyToClipboard(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`${label} (${text}) berhasil disalin!`);
+        }
+
+        // Show Toast Notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Filter projects
+        function filterProjects(category, btn) {
+            const items = document.querySelectorAll('.proj-item');
+            const btns = document.querySelectorAll('.btn-pink-filter');
+
+            btns.forEach(b => {
+                b.classList.remove('btn-dark', 'active-filter');
+                b.classList.add('btn-outline-dark');
+            });
+
+            btn.classList.remove('btn-outline-dark');
+            btn.classList.add('btn-dark', 'active-filter');
+
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Open Lightbox Preview Modal
+        function openPreview(title, imgSrc) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalImage').src = imgSrc;
+            const projectModal = new bootstrap.Modal(document.getElementById('projectModal'));
+            projectModal.show();
+        }
+    </script>
+</body>
+</html>
